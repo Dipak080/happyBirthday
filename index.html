@@ -38,23 +38,23 @@ button:active{transform:scale(.97)}
 <div id="confetti"></div>
 <main class="card">
   <div class="glow"></div>
-  <div class="kicker">A LITTLE SURPRISE FOR YOU</div>
-  <h1>Happy Birthday,<br>Bro! 👑</h1>
-  <p class="sub">Today, the legend levels up.</p>
+  <div class="kicker">🎮 NEW LEVEL LOADING...</div>
+  <h1>Level Up,<br>Legend! 🏆</h1>
+  <p class="sub">The boss fight called "this year"? You won it.</p>
   <div class="sparkles">✦ ✧ ✦ ✧ ✦</div>
   <div class="cake" aria-label="Birthday cake">🎂</div>
   <div class="scratch-wrap" id="scratchWrap">
     <div class="reveal">
-      <div class="tiny">YOUR BIRTHDAY WISH</div>
-      <div class="wish">Another year older, another level unlocked! 🔥<br>Keep chasing greatness, stay real, and never stop being legendary!</div>
-      <div class="last">HAPPY BIRTHDAY, BRO! 👑</div>
+      <div class="tiny">🔓 BONUS REWARD UNLOCKED</div>
+      <div class="wish">+1 Year of Wisdom 🧠<br>+100 Confidence 💪<br>+∞ Good Vibes & Big Wins 🚀</div>
+      <div class="last">NO CHEAT CODES. JUST YOU. 👑</div>
     </div>
     <canvas id="scratch"></canvas>
   </div>
   <p class="hint" id="hint">☝️ Scratch the golden layer to reveal your message</p>
-  <button id="replay" type="button">Celebrate again ✨</button>
-  <div class="footer">Wishing you <strong>more wins, more memories & legendary moments.</strong></div>
-  <div class="small">Made with ❤️ just for you</div>
+  <button id="replay" type="button">Replay the level 🔁</button>
+  <div class="footer">Next mission: <strong>more wins, more memories & zero bad days.</strong></div>
+  <div class="small">Player 1 since day one. Proud of you, bro ❤️</div>
 </main>
 <script>
 const canvas=document.getElementById('scratch'),ctx=canvas.getContext('2d');
@@ -68,7 +68,7 @@ function setup(){
  ctx.globalCompositeOperation='source-over';ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);
  ctx.fillStyle='rgba(67,42,25,.85)';ctx.textAlign='center';ctx.font='800 15px system-ui';
  ctx.fillText('✦  SCRATCH TO REVEAL  ✦',r.width/2,r.height/2-5);
- ctx.font='12px system-ui';ctx.fillStyle='rgba(67,42,25,.7)';ctx.fillText('Your surprise is waiting underneath',r.width/2,r.height/2+22);
+ ctx.font='12px system-ui';ctx.fillStyle='rgba(67,42,25,.7)';ctx.fillText('Your birthday loot is hidden here',r.width/2,r.height/2+22);
  ctx.globalCompositeOperation='destination-out';revealed=false;hint.textContent='☝️ Scratch the golden layer to reveal your message';
 }
 function pos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
@@ -77,7 +77,7 @@ function checkProgress(){
  if(revealed)return;
  const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;let clear=0;
  for(let i=3;i<data.length;i+=32)if(data[i]===0)clear++;
- if(clear/(data.length/32)>.38){revealed=true;canvas.style.transition='opacity .5s';canvas.style.opacity='0';hint.textContent='🎉 Surprise unlocked! Happy Birthday, legend!';celebrate();setTimeout(()=>canvas.style.display='none',550)}
+ if(clear/(data.length/32)>.38){revealed=true;canvas.style.transition='opacity .5s';canvas.style.opacity='0';hint.textContent='🎉 Loot claimed! Now go cut that cake, champ!';celebrate();setTimeout(()=>canvas.style.display='none',550)}
 }
 canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);scratch(e)});
 canvas.addEventListener('pointermove',scratch);
